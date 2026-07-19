@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{Title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#65070b;
+  --dark:#210000;
+  --cream:#fff1da;
+  --paper:#ead4b4;
+  --ink:#260000;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Courier New", monospace;
+  font-size:13px;
+  background:
+    linear-gradient(rgba(80,0,5,.45), rgba(20,0,0,.7)),
+    url("https://i.pinimg.com/1200x/22/91/cd/2291cd02d48dea77fcb65c02f17bb2c1.jpg");
+  background-size:cover;
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top left, rgba(255,230,200,.2), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(0,0,0,.45), transparent 35%);
+  pointer-events:none;
+  z-index:-1;
+}
+
+a{
+  color:#7a060a;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+a:hover{
+  color:white;
+  background:#7a060a;
+}
+
+/* floating scrapbook PNGs */
+.float{
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+  opacity:.75;
+}
+.float{
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+  opacity:.75;
+ 
+}
+main{
+  width:700px;
+}
+aside{
+  margin-left:-25px;
+}
+.page{
+  position:relative;
+  z-index:2;
+  max-width:1150px;
+  margin:45px auto;
+  padding:20px;
+}
+.header{
+  width:720px;
+  margin:40px auto 35px;
+  padding:28px 35px 32px;
+  text-align:center;
+}
+.layout{
+  display:grid;
+  grid-template-columns:260px 700px;
+  gap:35px;
+  justify-content:center;
+  align-items:start;
+}
+.float.music{
+  position:fixed;
+  left:-55px;
+  top:-5px;
+  width:360px;
+  opacity:.8;
+  transform:rotate(-2deg);
+}
+
+.float.handwriting{
+  position:fixed;
+  right:-25px;
+  top:-40px;
+  width:360px;
+  opacity:.75;
+  transform:rotate(-90deg);
+}
+
+.float.music,
+.float.handwriting{
+  z-index:4;
+}
+
+.float.lips{
+  position:fixed;
+  left:-80px;
+  bottom:-35px;
+  width:430px;
+  transform:scaleX(-1);
+}
+
+.float.card{
+  right:85px;
+  bottom:55px;
+  width:160px;
+  transform:rotate(8deg);
+}
+.paper{
+  background:var(--paper);
+  border:2px solid var(--dark);
+  box-shadow:8px 8px 0 rgba(0,0,0,.35);
+  clip-path:polygon(
+    0 3%, 6% 1%, 12% 4%, 20% 0, 31% 3%,
+    43% 1%, 55% 4%, 68% 0, 78% 3%, 90% 1%,
+    100% 4%, 98% 18%, 100% 31%, 97% 44%,
+    100% 59%, 98% 74%, 100% 88%, 97% 100%,
+    84% 97%, 72% 100%, 61% 96%, 49% 100%,
+    36% 97%, 25% 100%, 13% 96%, 0 100%,
+    2% 84%, 0 70%, 3% 55%, 0 39%, 2% 22%
+  );
+}
+
+
+.header-top{
+  background:var(--dark);
+  color:var(--cream);
+  padding:9px;
+  margin-bottom:20px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+}
+
+h1{
+  text-align:center;
+  display:block;
+  margin:20px auto 25px;
+}
+.desc{
+  display:block;
+  width:max-content;
+  max-width:520px;
+  margin:0 auto 16px;
+  background:#f5e6cf;
+  color:#5e0006;
+  padding:10px 18px;
+  border:1px solid #6e0007;
+  box-shadow:4px 4px 0 rgba(60,0,0,.25);
+  transform:rotate(-1deg);
+  font-size:13px;
+}
+.nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.nav a{
+  display:inline-block;
+  background:#fff1da;
+  border:1px solid #260000;
+  padding:8px 16px;
+  margin:5px;
+  box-shadow:3px 3px 0 #260000;
+  text-transform:uppercase;
+  font-size:11px;
+  transform:rotate(-1deg);
+}
+
+.nav a:nth-child(even){
+  transform:rotate(1.5deg);
+}
+
+.nav a:hover{
+  background:#65070b;
+  color:#fff1da;
+  transform:rotate(0deg) scale(1.05);
+}
+
+.sidebox{
+  position:relative;
+  padding:20px;
+  margin-bottom:26px;
+  transform:rotate(-1deg);
+}
+
+.sidebox:nth-child(even){
+  transform:rotate(1deg);
+  background:var(--cream);
+}
+
+.sidebox h2{
+  margin:0 0 13px;
+  background:#65070b;
+  color:var(--cream);
+  padding:8px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-size:14px;
+}
+
+.card-avatar{
+  position:relative;
+  width:185px;
+  margin:0 auto 18px;
+  transform:rotate(-4deg);
+}
+
+.card-frame{
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+
+
+.card-pfp{
+  position:absolute;
+  top:18px;
+  left:22px;
+  width:130px;
+  height:220px;
+  object-fit:cover;
+  border-radius:0;
+  z-index:1;
+}
+
+.widget{
+  background:white;
+  border:2px solid var(--dark);
+  box-shadow:4px 4px 0 #65070b;
+  padding:12px;
+  margin-top:12px;
+}
+
+.widget-title{
+  background:#130000;
+  color:white;
+  padding:6px;
+  margin:-12px -12px 10px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.post{
+  position:relative;
+  padding:28px;
+  margin-bottom:35px;
+  background:var(--cream);
+  min-height:120px;
+  overflow:visible;
+}
+
+.post:nth-child(odd){transform:rotate(.35deg);}
+.post:nth-child(even){transform:rotate(-.35deg);}
+
+.post{
+  position:relative;
+}
+
+.post-wrap{
+  position:relative;
+  margin-bottom:35px;
+}
+
+.post{
+  margin-bottom:0;
+}
+
+.post-wrap:before{
+  content:"";
+  position:absolute;
+  top:-80px;
+  left:50%;
+  width:400px;
+  height:200px;
+  background:url("https://64.media.tumblr.com/aa5b542e299dbb5e2cd6f757f51839b6/35d6b2e5ecd90c75-bf/s250x400/0edebd542c8e5d5707aee7f153ea2c150a3c7e2a.pnj") center/contain no-repeat;
+  transform:translateX(-50%) rotate(-6deg);
+  z-index:20;
+  pointer-events:none;
+}
+
+.post-wrap:nth-child(even):before{
+  width:120px;
+  height:85px;
+  background:url("https://64.media.tumblr.com/3239d9b9536dc32f945f644fbabcbbdc/35d6b2e5ecd90c75-6d/s250x400/203a9dbca693b18ad43f7ddaf627ce81daab7d35.pnj") center/contain no-repeat;
+  transform:translateX(-50%) rotate(7deg);
+}
+
+.post-wrap:after{
+  content:"";
+  position:absolute;
+  top:-28px;
+  right:15px;
+  width:65px;
+  height:65px;
+  background:url("https://64.media.tumblr.com/c95a97d3c271bfaa40b8ad80a5f330a5/35d6b2e5ecd90c75-32/s500x750/9a7b0865f5f1102910b4ad6eddd4d1683964f0d6.pnj") center/contain no-repeat;
+  z-index:21;
+  transform:rotate(12deg);
+  pointer-events:none;
+}
+.post-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:48px;
+  font-style:italic;
+}
+
+.text,
+.caption{
+  font-size:15px;
+  line-height:1.8;
+}
+.post img{
+  max-width:100%;
+  height:auto;
+  border:2px solid var(--dark);
+  box-shadow:5px 5px 0 #65070b;
+}
+
+.quote{
+  font-family:Georgia, serif;
+  font-size:26px;
+  font-style:italic;
+  color:#65070b;
+  line-height:1.4;
+}
+
+.date{
+  margin-top:18px;
+  padding-top:10px;
+  border-top:2px dashed #65070b;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.tags a{
+  display:inline-block;
+  margin:4px;
+  background:#65070b;
+  color:#fff1da !important;
+  padding:4px 8px;
+  border-radius:3px;
+  border:none !important;
+  font-size:11px;
+  text-transform:lowercase;
+  letter-spacing:.5px;
+  box-shadow:2px 2px 0 rgba(40,0,0,.25);
+}
+
+.tags a:hover{
+  background:#fff1da !important;
+  color:#65070b !important;
+  transform:rotate(-2deg);
+}
+.pagination{
+  text-align:center;
+  margin:35px 0;
+}
+
+.pagination a{
+  display:inline-block;
+  background:var(--cream);
+  border:2px solid var(--dark);
+  padding:9px 16px;
+  margin:8px;
+  box-shadow:4px 4px 0 var(--dark);
+}
+
+@media(max-width:760px){
+  .layout{display:block;}
+  h1{font-size:44px;}
+  .float{display:none;}
+}
+
+.name-stickers{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  margin:18px auto 18px;
+}
+
+.name-stickers img{
+  height:95px;
+  width:auto;
+  filter:drop-shadow(3px 3px 0 rgba(80,0,0,.2));
+}
+
+.name-stickers img:nth-child(1){transform:rotate(-7deg);}
+.name-stickers img:nth-child(2){transform:rotate(4deg);}
+.name-stickers img:nth-child(3){transform:rotate(-3deg);}
+.name-stickers img:nth-child(4){transform:rotate(6deg);}
+
+.egg,
+.deco{
+  position:fixed;
+  z-index:6;
+  pointer-events:auto;
+}
+.egg:hover,
+.egg:hover img,
+.deco:hover{
+  background:transparent !important;
+}
+/* clickable music notes → spotify */
+.egg-music{
+  position:fixed;
+  top:20px;
+  left:0;
+  width:100vw;
+  height:55px;
+  background-image:url("https://64.media.tumblr.com/b571b50e6fa8c46b488b487309cbab6e/ccf4053adec3a7a7-b8/s250x400/2e9ac6834ba89233efd72b931818878c3447fe5f.pnj");
+  background-repeat:repeat-x;
+  background-position:left center;
+  background-size:240px auto;
+  z-index:1;
+  transform:none;
+  overflow:hidden;
+}
+
+.egg-music:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:url("https://64.media.tumblr.com/b571b50e6fa8c46b488b487309cbab6e/ccf4053adec3a7a7-b8/s250x400/2e9ac6834ba89233efd72b931818878c3447fe5f.pnj");
+  background-repeat:repeat-x;
+  background-position:120px center;
+  background-size:240px auto;
+}
+
+.egg-music img{
+  display:none;
+}
+.egg-music{
+  color:transparent !important;
+}
+.egg-music:hover{
+  background:none !important;
+}
+
+.egg-music:hover:before{
+  background-image:url("YOUR_MUSIC_NOTES_URL") !important;
+  background-repeat:repeat-x !important;
+  background-size:240px auto !important;
+  background-position:120px center !important;
+}
+
+.egg-music:hover img{
+  display:none !important;
+}
+/* clickable hair clips → instagram */
+.egg-clips{
+  right:230px;
+  top:135px;
+  width:95px;
+  transform:rotate(12deg);
+}
+
+.egg-clips img{
+  width:100%;
+}
+
+/* clickable 7 ball → random page */
+.egg-7ball{
+  right:110px;
+  bottom:130px;
+  width:85px;
+  transform:rotate(-8deg);
+}
+
+.egg-7ball img{
+  width:100%;
+}
+
+/* decorations */
+.deco-arrow{
+  left:900px;
+  top:400px;
+  width:85px;
+  transform:rotate(35deg);
+  z-index:7;
+  position: absolute;
+}
+
+
+.egg-fashion{
+  position:fixed;
+  left:90px;
+  bottom:210px;
+  width:130px;
+  transform:rotate(-14deg);
+  z-index:6;
+}
+
+.egg-fashion img{
+  width:100%;
+  display:block;
+  filter:drop-shadow(4px 4px 4px rgba(0,0,0,.35));
+}
+
+.egg-fashion:hover{
+  transform:rotate(-10deg) scale(1.05);
+  background:none !important;
+}
+
+.deco-stars{
+  left:20px;
+  top:900px;
+  width:85px;
+  transform:rotate(10deg);
+}
+
+.deco-redstars{
+  right:-100px;
+  top:25px;
+  width:95px;
+  transform:rotate(-8deg);
+}
+
+.deco{
+
+    position: absolute;
+}
+
+.ask-post{
+  background:#f8ead1;
+  border:2px solid #3a0000;
+  padding:22px;
+  margin-bottom:22px;
+  box-shadow:6px 6px 0 rgba(60,0,0,.35);
+  position:relative;
+  transform:rotate(-1deg);
+}
+
+/* little stamp */
+.ask-post:before{
+  content:"AIR MAIL";
+  position:absolute;
+  top:12px;
+  right:14px;
+  background:#65070b;
+  color:#fff1da;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:4px 8px;
+  transform:rotate(6deg);
+}
+
+/* sender label */
+.ask-label{
+  display:inline-block;
+  background:#65070b;
+  color:#fff1da;
+  padding:6px 12px;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:14px;
+  border:1px solid #210000;
+}
+
+.ask-label,
+.ask-label a{
+  color:#fff1da !important;
+}
+
+.ask-label a:hover{
+  color:#fff1da !important;
+  background:transparent !important;
+}
+
+/* question */
+.question{
+  font-family:"Cormorant Garamond", serif;
+  font-size:28px;
+  font-style:italic;
+  line-height:1.4;
+  color:#65070b;
+  margin-bottom:18px;
+}
+
+/* answer section */
+.answer{
+  border-top:2px dashed #65070b;
+  padding-top:16px;
+  font-size:15px;
+  line-height:1.8;
+}
+
+/* fake handwritten detail */
+.answer:before{
+  content:"reply attached below";
+  display:block;
+  margin-bottom:10px;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#7a060a;
+}
+
+/* clean up Tumblr weird post content */
+.post iframe,
+.post video,
+.post audio,
+.post embed,
+.post object{
+  max-width:100% !important;
+}
+
+.post iframe{
+  display:block;
+  margin:15px auto;
+}
+
+.post blockquote{
+  border-left:4px solid #65070b;
+  margin:15px 0;
+  padding:8px 0 8px 15px;
+  color:#4a0004;
+  background:rgba(255,255,255,.35);
+}
+
+.post blockquote blockquote{
+  border-left:2px dashed #65070b;
+  margin-left:8px;
+}
+
+/* quote posts */
+.quote{
+  background:#f8ead1;
+  border:2px solid #65070b;
+  padding:18px;
+  box-shadow:5px 5px 0 rgba(80,0,0,.25);
+}
+
+/* links */
+.post a{
+  color:#65070b;
+  border-bottom:1px dashed #65070b;
+}
+
+.post a:hover{
+  background:#65070b;
+  color:#fff1da;
+}
+
+/* link posts */
+.link-wrap{
+  border:2px solid #210000;
+  background:#fff8e9;
+  padding:16px;
+  box-shadow:5px 5px 0 #65070b;
+}
+
+.link-wrap a{
+  font-family:"Cormorant Garamond", serif;
+  font-size:30px;
+  font-style:italic;
+  border-bottom:0;
+}
+
+/* audio */
+.audio-wrap{
+  border:2px solid #210000;
+  background:#fff8e9;
+  padding:16px;
+  box-shadow:5px 5px 0 #65070b;
+}
+
+/* video */
+.video-wrap{
+  border:2px solid #210000;
+  background:#fff8e9;
+  padding:10px;
+  box-shadow:5px 5px 0 #65070b;
+}
+
+.video-wrap iframe{
+  width:100% !important;
+}
+
+/* polls */
+.poll-post,
+.post [data-poll],
+.post .poll-post{
+  border:2px dashed #65070b !important;
+  background:#fff8e9 !important;
+  padding:15px !important;
+  color:#260000 !important;
+}
+
+.about-title{
+  position:relative;
+}
+
+.me-link{
+  position:relative;
+  color:#fff1da !important;
+  border:none !important;
+}
+
+.me-link:hover{
+  background:transparent !important;
+  color:#fff1da !important;
+}
+
+.me-link span{
+  display:none;
+  position:absolute;
+  left:50%;
+  top:-42px;
+  transform:translateX(-50%) rotate(-3deg);
+  width:180px;
+  background:#fff1da;
+  color:#65070b;
+  border:2px solid #210000;
+  padding:7px;
+  font-size:10px;
+  line-height:1.3;
+  text-transform:none;
+  letter-spacing:0;
+  box-shadow:4px 4px 0 rgba(0,0,0,.25);
+  z-index:99;
+}
+
+.me-link:hover span{
+  display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- replace these image links -->
+<img class="float lips" src="https://64.media.tumblr.com/d899e0aff791bf86112c04588e0e7462/9c3540c452e4155e-74/s250x400/91bc9fd9677a4e45a59cadeba70f77dcbd6bcb10.pnj">
+<img class="float music" src="https://64.media.tumblr.com/1ed6ee6a3d419da2f72275429ae80789/9c3540c452e4155e-f1/s250x400/219d280817b9bcfaaff19fab818dd4a23f3b7820.pnj">
+<img class="float handwriting" src="https://64.media.tumblr.com/095d431bb60cc412814dadb054ee3b4a/9c3540c452e4155e-25/s250x400/1c8aaa932d9e2cd0545985be4b4128a6eae565b3.pnj">
+<div class="page">
+
+<!-- clickable easter eggs -->
+<a class="egg egg-music" href="https://open.spotify.com/playlist/5SrbQg6urHfyHR5LHcBDQQ?si=9icgV_j0RlalW--4pEEV9w" target="_blank" title="spotify">
+  <img src="https://64.media.tumblr.com/b571b50e6fa8c46b488b487309cbab6e/ccf4053adec3a7a7-b8/s400x600/a8c05d77ae2ee4d5ee897aeb9afccbe133fc161f.pnj">
+</a>
+
+<a class="egg egg-clips" href="https://www.instagram.com/s4br1n4sh4l0/" target="_blank" title="instagram">
+  <img src="https://64.media.tumblr.com/278848c6f0e3948acf2fae435e502f14/ccf4053adec3a7a7-0d/s250x400/8b35346d05349a8bba6f5230166d2be966e1cd41.pnj">
+</a>
+
+<a class="egg egg-7ball" href="/random" title="lucky">
+  <img src="https://64.media.tumblr.com/5ab5aa83541c81c195044ead8ab0d031/ccf4053adec3a7a7-57/s250x400/c801bbc5ef1c8b0f72e558a1c7bc3abe3577e186.pnj">
+</a>
+
+<!-- decorative pngs -->
+<img class="deco deco-arrow" src="https://64.media.tumblr.com/4c81cb3970d9823acaba3a7d2c7e4a4a/ccf4053adec3a7a7-ee/s250x400/7f3f21b551122bb83eadc756a3bc508bdbc3f5f8.pnj">
+<a class="egg egg-fashion" href="/fashion" title="fashion archive">
+  <img src="https://64.media.tumblr.com/1d66eb9bf80bf024a53b879cc6e05014/ccf4053adec3a7a7-46/s250x400/ca0e502ffc1de831068a9ad120989570e01244e0.pnj">
+</a>
+<img class="deco deco-stars" src="https://64.media.tumblr.com/1d291587591d0e570b1203880b6ab312/ccf4053adec3a7a7-17/s250x400/d4ca90aba6d476003d125b620f128362326c856a.pnj">
+<img class="deco deco-redstars" src="https://64.media.tumblr.com/0dd6ed7314a9a127fd96c7bf41bd979a/ccf4053adec3a7a7-09/s250x400/f30e4de0fb04ea2bc6d0e6ae39e02f88a834ca70.pnj">
+
+<header class="header paper">
+  <div class="header-top">welcome to my scrapbook</div>
+<div class="name-stickers">
+  <img src="https://64.media.tumblr.com/f0e613dbf8981ad3d046334f4611cc00/1330434ae8e8a74f-ab/s250x400/19faa9ee4a8561afd7d6af034a80d06c183bc778.pnj">
+  <img src="https://64.media.tumblr.com/2cd7dcae4ef608aa556a6fb36a714da1/1330434ae8e8a74f-0a/s250x400/ce7eed1a0e462bb32979c5bd6264d3997c51df3c.pnj">
+  <img src="https://64.media.tumblr.com/bf748d4c764d99b699b68ed4bf6b2e58/1330434ae8e8a74f-30/s250x400/e3c27bd012f3160f6f4142fdbe552389c36f231b.pnj">
+  <img src="https://64.media.tumblr.com/79eb0562897e1f102027e7b287be5996/1330434ae8e8a74f-eb/s250x400/5285511ebc4452d493804a832010e360d5f3ad03.pnj">
+</div>
+
+  <div class="desc">{Description}</div>
+
+  <div class="nav">
+    <a href="/">home</a>
+    <a href="/ask">ask</a>
+    <a href="/submit">submit</a>
+    <a href="/archive">archive</a>
+  </div>
+</header>
+<div class="layout">
+
+<aside>
+  <div class="sidebox paper">
+  
+  <div class="card-avatar">
+  <img class="card-frame" src="https://64.media.tumblr.com/d8ee0b3b5c6ffad7b896e339181606c8/9c3540c452e4155e-48/s250x400/1dc2778511132730ba6923ff51d2c474e3307b9b.pnj">
+  <img class="card-pfp" src="{PortraitURL-128}">
+</div>
+   
+    <h2 class="about-title">
+  about <a class="me-link" href="/me">me<span>gosh dolly, u r wondering about me?</span></a>
+</h2>
+    <p>21 · i have so much shit to say</p>
+    <p>cherry vanilla, lucky number seven, lipstick stains, paper scraps, bad ideas.</p>
+
+</div>
+  <div class="sidebox paper">
+    <h2>loves</h2>
+    <p>red makeup, old paper, lucky charms, soda tabs, messy diaries, magazine clippings.</p>
+  </div>
+
+  <div class="sidebox paper">
+    <h2>links</h2>
+    <p><a href="/ask">♡ ask me</a></p>
+    <p><a href="/archive">♡ archive</a></p>
+    <p><a href="/random">♡ random</a></p>
+  </div>
+
+  <div class="sidebox paper">
+    <h2>widget</h2>
+    <div class="widget">
+      <div class="widget-title">currently</div>
+      <p>mood: lucky girl</p>
+      <p>drink: cherry vanilla</p>
+      <p>number: 7</p>
+    </div>
+  </div>
+</aside>
+
+<main>
+{block:Posts}
+
+<div class="post-wrap">
+<article class="post paper">
+
+{block:Text}
+  {block:Title}<div class="post-title">{Title}</div>{/block:Title}
+  <div class="text">{Body}</div>
+{/block:Text}
+
+{block:Photo}
+  <img src="{PhotoURL-HighRes}" alt="{PhotoAlt}">
+  {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+{/block:Photo}
+
+{block:Photoset}
+  {Photoset}
+  {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+{/block:Photoset}
+
+{block:Quote}
+  <div class="quote">“{Quote}”</div>
+  {block:Source}<p>— {Source}</p>{/block:Source}
+{/block:Quote}
+{block:Link}
+  <div class="link-wrap">
+    <div class="post-title"><a href="{URL}">{Name}</a></div>
+    {block:Description}<div class="text">{Description}</div>{/block:Description}
+  </div>
+{/block:Link}
+
+{block:Chat}
+  {block:Title}<div class="post-title">{Title}</div>{/block:Title}
+  {block:Lines}<p>{block:Label}<b>{Label}</b>{/block:Label} {Line}</p>{/block:Lines}
+{/block:Chat}
+
+{block:Audio}
+  <div class="audio-wrap">
+    {AudioPlayerBlack}
+    {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+  </div>
+{/block:Audio}
+{block:Video}
+  <div class="video-wrap">
+    {Video-500}
+    {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+  </div>
+{/block:Video}
+
+{block:Answer}
+<div class="ask-post">
+
+  <div class="ask-label">
+    letter from {Asker}
+  </div>
+
+  <div class="question">
+    “{Question}”
+  </div>
+
+  <div class="answer">
+    {Answer}
+  </div>
+
+</div>
+{/block:Answer}
+<div class="date">
+  <a href="{Permalink}">{Month} {DayOfMonth}, {Year}</a>
+  {block:NoteCount} · {NoteCountWithLabel}{/block:NoteCount}
+</div>
+
+{block:HasTags}
+<div class="tags">
+  {block:Tags}<a href="{TagURL}">#{Tag}</a>{/block:Tags}
+</div>
+{/block:HasTags}
+</article>
+</div>
+{/block:Posts}
+
+<div class="pagination">
+  {block:PreviousPage}<a href="{PreviousPage}">← prev</a>{/block:PreviousPage}
+  {block:NextPage}<a href="{NextPage}">next →</a>{/block:NextPage}
+</div>
+
+</main>
+</div>
+</div>
+
+ <!-- Statcounter code for my blog https://s4br1n4sh4l0.tumblr.com/ on Tumblr -->
+<script type="text/javascript">
+var sc_project=13231758; 
+var sc_invisible=1; 
+var sc_security="84df6eb2"; 
+</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="Web Analytics" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13231758/0/84df6eb2/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>
